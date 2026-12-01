@@ -198,16 +198,21 @@ class DocumentParser:
                 header = cells
                 continue
             # Each subsequent row is a data row -> one claim carrying its cells.
-            if len(cells) == len(header):
-                row_data = dict(zip(header, cells))
-                claims.append(Claim(
-                    id=f"{section_type.value}-table-{base_id + len(claims)}",
-                    section_type=SectionType.TABLE,
-                    text=f"Table row: {row_data}",
-                    line_start=section["line_start"] + i,
-                    line_end=section["line_start"] + i,
-                    metadata={"table_header": header, "row_data": row_data},
-                ))
+            # Ragged rows (fewer or more cells than the header) are kept: missing
+            # trailing columns become empty strings and extra cells are ignored, so
+            # numeric values in short rows still reach contradiction detection.
+            row_data = {
+                column: (cells[idx] if idx < len(cells) else "")
+                for idx, column in enumerate(header)
+            }
+            claims.append(Claim(
+                id=f"{section_type.value}-table-{base_id + len(claims)}",
+                section_type=SectionType.TABLE,
+                text=f"Table row: {row_data}",
+                line_start=section["line_start"] + i,
+                line_end=section["line_start"] + i,
+                metadata={"table_header": header, "row_data": row_data},
+            ))
 
         return claims
 

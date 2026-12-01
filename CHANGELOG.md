@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.8.1 — work-in-progress checkpoint
+
+### Fixed
+- `_extract_table_claims` no longer drops table data rows whose cell count differs from the
+  header. Missing trailing cells are stored as empty strings, so numeric values in short rows
+  (e.g. `1.3B`) still reach contradiction detection against body claims.
+
+### Test Results
+- Backend: 16 passed (`python3 -m pytest` in `backend/`)
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
