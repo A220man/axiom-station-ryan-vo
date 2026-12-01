@@ -1,6 +1,6 @@
 # Axiom Station - AI Engineering Documentation Contradiction Detector — Ryan Vo
 
-Current version: `1.8.0`.
+Current version: `1.9.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -28,6 +28,7 @@ graph TD
 - [x] Project skeleton initialized
 - [x] Document parser for structured markdown
 - [x] Claim extraction from hooks/tables/bodies/exercises
+- [x] Ragged table rows (short rows) keep their cell values for contradiction detection
 - [x] Contradiction detection engine
 - [x] FastAPI backend with tests
 - [x] React + TypeScript frontend

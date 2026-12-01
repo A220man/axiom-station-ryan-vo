@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-table-row-claims-fix
+ragged-table-row-claims-fix
 
 ## Roadmap
 
@@ -37,4 +37,18 @@ Acceptance:
 Implementation: `backend/app/services/document_parser.py`
 
 Tests: `backend/tests/test_table_claims_enhanced.py::TestEnhancedTableClaims::test_table_claims_exact_count_and_no_duplicates`
+
+### ragged-table-row-claims-fix — Keep ragged table rows so short-row cell values feed contradiction detection
+
+Status: done
+
+Acceptance:
+- Table data rows with fewer cells than the header still produce one claim
+- Missing trailing cells are stored as empty strings in row_data
+- Numeric values in short table rows are compared against body claims
+- All existing backend tests pass
+
+Implementation: `backend/app/services/document_parser.py`
+
+Tests: `backend/tests/test_ragged_table_rows.py::TestRaggedTableRows::test_short_row_numeric_value_reaches_contradiction_detection`
 
