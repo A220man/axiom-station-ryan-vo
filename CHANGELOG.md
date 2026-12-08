@@ -1,8 +1,22 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## [1.10.1] - 2026-12-08
+
+### Fixed
+- Fixed ragged table row handling in document parser: table rows with fewer cells than the header now have missing cells filled with empty strings instead of being silently dropped. This ensures all table data rows generate claims.
+
+### Test Results
+- Backend: 14 passed
+
+
 
 ## 1.6.0 — work-in-progress checkpoint
 

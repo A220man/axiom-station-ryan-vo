@@ -193,16 +193,17 @@ class DocumentParser:
                     header = [c.strip() for c in line.split("|") if c.strip()]
                 elif header and not re.match(r"^\|?\s*-+\s*\|", line):
                     cells = [c.strip() for c in line.split("|") if c.strip()]
-                    if len(cells) == len(header):
-                        row_data = dict(zip(header, cells))
-                        claims.append(Claim(
-                            id=f"{section_type.value}-table-{base_id + len(claims)}",
-                            section_type=SectionType.TABLE,
-                            text=f"Table row: {row_data}",
-                            line_start=section["line_start"] + i,
-                            line_end=section["line_start"] + i,
-                            metadata={"table_header": header, "row_data": row_data},
-                        ))
+                    row_data = {}
+                    for idx, column in enumerate(header):
+                        row_data[column] = cells[idx] if idx < len(cells) else ""
+                    claims.append(Claim(
+                        id=f"{section_type.value}-table-{base_id + len(claims)}",
+                        section_type=SectionType.TABLE,
+                        text=f"Table row: {row_data}",
+                        line_start=section["line_start"] + i,
+                        line_end=section["line_start"] + i,
+                        metadata={"table_header": header, "row_data": row_data},
+                    ))
             elif in_table:
                 in_table = False
                 header = None
