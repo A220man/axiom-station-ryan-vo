@@ -163,6 +163,7 @@ class DocumentParser:
         claims.extend(table_claims)
 
         return claims
+
     def _is_factual_claim(self, line: str) -> bool:
         line_lower = line.lower()
         factual_patterns = [
@@ -185,6 +186,7 @@ class DocumentParser:
         lines = content.split("\n")
         in_table = False
         header = None
+        seen_rows = set()  # Track seen row data to prevent duplicates
 
         for i, line in enumerate(lines):
             if line.strip().startswith("|"):
@@ -193,6 +195,11 @@ class DocumentParser:
                     header = [c.strip() for c in line.split("|") if c.strip()]
                 elif header and not re.match(r"^\|?\s*-+\s*\|", line):
                     cells = [c.strip() for c in line.split("|") if c.strip()]
+                    # Create a hashable key from cell values for dedup
+                    row_key = tuple(cells)
+                    if row_key in seen_rows:
+                        continue  # Skip duplicate row
+                    seen_rows.add(row_key)
                     row_data = {}
                     for idx, column in enumerate(header):
                         row_data[column] = cells[idx] if idx < len(cells) else ""
