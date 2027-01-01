@@ -189,12 +189,14 @@ class DocumentParser:
         seen_rows = set()  # Track seen row data to prevent duplicates
 
         for i, line in enumerate(lines):
-            if line.strip().startswith("|"):
+            # Strip trailing comments to prevent spurious row dedup key differences
+            clean_line = re.sub(r"\s+#.*$", "", line)
+            if clean_line.strip().startswith("|"):
                 in_table = True
-                if header is None and not re.match(r"^\|?\s*-+\s*\|", line):
-                    header = [c.strip() for c in line.split("|") if c.strip()]
-                elif header and not re.match(r"^\|?\s*-+\s*\|", line):
-                    cells = [c.strip() for c in line.split("|") if c.strip()]
+                if header is None and not re.match(r"^\|?\s*-+\s*\|", clean_line):
+                    header = [c.strip() for c in clean_line.split("|") if c.strip()]
+                elif header and not re.match(r"^\|?\s*-+\s*\|", clean_line):
+                    cells = [c.strip() for c in clean_line.split("|") if c.strip()]
                     # Create a hashable key from cell values for dedup
                     row_key = tuple(cells)
                     if row_key in seen_rows:
